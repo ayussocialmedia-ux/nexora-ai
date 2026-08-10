@@ -5,6 +5,48 @@
 
 <meta charset="UTF-8">
 
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<meta
+    name="theme-color"
+    content="#07070a">
+
+<meta
+    name="description"
+    content="Nexora AI - AI tools and prompt library for learning, writing, coding, creativity and productivity.">
+
+<meta
+    name="author"
+    content="Ayus Dey">
+
+<meta
+    name="mobile-web-app-capable"
+    content="yes">
+
+<meta
+    name="apple-mobile-web-app-capable"
+    content="yes">
+
+<meta
+    name="apple-mobile-web-app-status-bar-style"
+    content="black-translucent">
+
+<meta
+    name="apple-mobile-web-app-title"
+    content="Nexora AI">
+
+<link
+    rel="manifest"
+    href="./manifest.json">
+
+<title>Nexora AI | AI Tools & Prompt Library</title>
+
+</head>
+
+<meta charset="UTF-8">
+
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0">
 
@@ -12,6 +54,14 @@ content="width=device-width, initial-scale=1.0">
 content="#07070a">
 
 <meta name="description"
+content="Nexora AI - AI tools and prompt library for learning, writing, coding, creativity and productivity.">
+
+<link rel="manifest" href="./manifest.json">
+
+<meta name="author"
+content="Ayus Dey">
+
+<title>Nexora AI | AI Tools & Prompt Library</title>
 content="Nexora AI - AI tools and prompt library for learning, writing, coding, creativity and productivity.">
 
 <meta name="author"
@@ -895,59 +945,111 @@ footer{
 
 
 <!-- =========================
-     FOOTER
-========================= -->
-
-<footer>
-
-
-    <div class="footer-title">
-
-        <strong>NEXORA AI</strong>
-        · Built by <strong>Ayus Dey</strong>
-
-    </div>
-
-
-    <div class="footer-links">
-
-        <a href="./index.html">
-            Home
-        </a>
-
-        <a href="./tools.html">
-            AI Tools
-        </a>
-
-        <a href="./prompts.html">
-            Prompt Library
-        </a>
-
-    </div>
-
-
-    <div class="footer-copy">
-
-        © 2026 Nexora AI · Built by Ayus Dey
-
-    </div>
-
-
-</footer>
-
-
-</div>
-
-
-
-<!-- =========================
      PWA SCRIPT
 ========================= -->
 
 <script>
 
+let deferredPrompt = null;
 
-/* SERVICE WORKER */
+const installButton =
+    document.getElementById("installAppBtn");
+
+
+/* =========================
+   INSTALL PROMPT
+========================= */
+
+window.addEventListener(
+    "beforeinstallprompt",
+    function(event){
+
+        event.preventDefault();
+
+        deferredPrompt = event;
+
+        if(installButton){
+
+            installButton.style.display =
+                "inline-block";
+
+        }
+
+    }
+);
+
+
+/* =========================
+   INSTALL BUTTON
+========================= */
+
+async function installNexoraAI(){
+
+    if(deferredPrompt){
+
+        deferredPrompt.prompt();
+
+        const choice =
+            await deferredPrompt.userChoice;
+
+        console.log(
+            "Nexora AI install:",
+            choice.outcome
+        );
+
+        deferredPrompt = null;
+
+        if(installButton){
+
+            installButton.style.display =
+                "none";
+
+        }
+
+        return;
+    }
+
+
+    /* Browser doesn't provide direct prompt */
+
+    alert(
+        "📱 Install Nexora AI\n\n" +
+        "Tap Chrome's ⋮ menu → " +
+        "Install app / Add to Home screen → " +
+        "Install."
+    );
+
+}
+
+
+/* =========================
+   APP INSTALLED
+========================= */
+
+window.addEventListener(
+    "appinstalled",
+    function(){
+
+        console.log(
+            "Nexora AI installed successfully."
+        );
+
+        deferredPrompt = null;
+
+        if(installButton){
+
+            installButton.style.display =
+                "none";
+
+        }
+
+    }
+);
+
+
+/* =========================
+   SERVICE WORKER
+========================= */
 
 if("serviceWorker" in navigator){
 
@@ -961,7 +1063,7 @@ if("serviceWorker" in navigator){
                     function(registration){
 
                         console.log(
-                            "Nexora AI Service Worker registered",
+                            "Nexora AI Service Worker registered:",
                             registration.scope
                         );
 
@@ -970,8 +1072,8 @@ if("serviceWorker" in navigator){
                 .catch(
                     function(error){
 
-                        console.log(
-                            "Service Worker registration failed",
+                        console.error(
+                            "Service Worker registration failed:",
                             error
                         );
 
@@ -982,110 +1084,6 @@ if("serviceWorker" in navigator){
     );
 
 }
-
-
-/* INSTALL PROMPT */
-
-let deferredPrompt = null;
-
-
-window.addEventListener(
-    "beforeinstallprompt",
-    function(event){
-
-        event.preventDefault();
-
-        deferredPrompt = event;
-
-
-        const button =
-            document.getElementById(
-                "installAppBtn"
-            );
-
-
-        if(button){
-
-            button.style.display =
-                "inline-block";
-
-        }
-
-    }
-);
-
-
-async function installNexoraAI(){
-
-    if(!deferredPrompt){
-
-        alert(
-            "Open your browser menu and choose 'Install app' or 'Add to Home screen' to install Nexora AI."
-        );
-
-        return;
-
-    }
-
-
-    deferredPrompt.prompt();
-
-
-    const result =
-        await deferredPrompt.userChoice;
-
-
-    console.log(
-        "Install result:",
-        result.outcome
-    );
-
-
-    deferredPrompt = null;
-
-
-    const button =
-        document.getElementById(
-            "installAppBtn"
-        );
-
-
-    if(button){
-
-        button.style.display =
-            "none";
-
-    }
-
-}
-
-
-/* APP INSTALLED */
-
-window.addEventListener(
-    "appinstalled",
-    function(){
-
-        console.log(
-            "Nexora AI installed successfully."
-        );
-
-
-        const button =
-            document.getElementById(
-                "installAppBtn"
-            );
-
-
-        if(button){
-
-            button.style.display =
-                "none";
-
-        }
-
-    }
-);
 
 </script>
 
