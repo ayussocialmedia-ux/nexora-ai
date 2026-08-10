@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07070a">
+
+<title>Nexora AI</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#07070a;
+    color:white;
+    min-height:100vh;
+}
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+}
+
+header{
+    text-align:center;
+    padding:30px 0;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#8b5cf6;
+}
+
+.hero{
+    text-align:center;
+    padding:70px 0 50px;
+}
+
+.hero h1{
+    font-size:56px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#8b5cf6;
+}
+
+.hero p{
+    color:#aaa;
+    font-size:18px;
+    line-height:1.7;
+    max-width:650px;
+    margin:0 auto 35px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 24px;
+    border-radius:13px;
+    text-decoration:none;
+    font-size:16px;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.primary{
+    background:#7c3aed;
+    color:white;
+}
+
+.primary:hover{
+    background:#8b5cf6;
+    transform:translateY(-2px);
+}
+
+.secondary{
+    background:#111116;
+    color:#ddd;
+    border:1px solid #34343d;
+}
+
+.secondary:hover{
+    border-color:#8b5cf6;
+    color:white;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding:30px 0 70px;
+}
+
+.card{
+    background:#111116;
+    border:1px solid #292933;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+}
+
+.icon{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.card h2{
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#999;
+    line-height:1.6;
+    font-size:15px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#777;
+    border-top:1px solid #222;
+}
+
+@media(max-width:600px){
+
+    .hero{
+        padding:50px 0 40px;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+
+    .btn{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">
+        Nexora<span>AI</span>
+    </div>
+</header>
+
+<section class="hero">
+
+    <h1>
+        Your <span>AI</span> Superpower
+    </h1>
+
+    <p>
+        Discover powerful AI tools and prompts
+        for studying, creating, coding and
+        productivity — all in one place.
+    </p>
+
+    <div class="buttons">
+
+        <a href="tools.html" class="btn primary">
+            🤖 Explore AI
+        </a>
+
+        <a href="prompts.html" class="btn secondary">
+            📚 Prompt Library
+        </a>
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <div class="card">
+        <div class="icon">🤖</div>
+        <h2>AI Tools</h2>
+        <p>
+            Study, write, code and create
+            with powerful AI tools.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="icon">📚</div>
+        <h2>Prompt Library</h2>
+        <p>
+            Find useful prompts for
+            different AI tasks.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="icon">⚡</div>
+        <h2>Fast & Simple</h2>
+        <p>
+            A clean and simple interface
+            designed for students.
+        </p>
+    </div>
+
+</section>
+
+</div>
+
+<footer>
+    © 2026 Nexora AI · Built by Ayus Dey
+</footer>
+
+</body>
+</html>
