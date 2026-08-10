@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07070a">
+
+<title>Prompt Library | Nexora AI</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#07070a;
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+}
+
+header{
+    text-align:center;
+    padding:28px 0;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#8b5cf6;
+}
+
+.navigation{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin:10px 0 35px;
+}
+
+.nav-btn{
+    padding:10px 17px;
+    border:1px solid #34343d;
+    border-radius:25px;
+    color:#ddd;
+    text-decoration:none;
+    background:#111116;
+}
+
+.nav-btn:hover{
+    border-color:#8b5cf6;
+    color:white;
+}
+
+.hero{
+    text-align:center;
+    padding:20px 0 35px;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:12px;
+}
+
+.hero h1 span{
+    color:#8b5cf6;
+}
+
+.hero p{
+    color:#aaa;
+    font-size:18px;
+    line-height:1.6;
+}
+
+.search{
+    max-width:700px;
+    margin:30px auto;
+}
+
+.search input{
+    width:100%;
+    padding:17px 20px;
+    border-radius:15px;
+    border:1px solid #35353f;
+    background:#111116;
+    color:white;
+    font-size:16px;
+    outline:none;
+}
+
+.categories{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    padding:5px 0 30px;
+    scrollbar-width:none;
+}
+
+.categories::-webkit-scrollbar{
+    display:none;
+}
+
+.category{
+    flex-shrink:0;
+    padding:10px 17px;
+    border-radius:25px;
+    background:#111116;
+    border:1px solid #30303a;
+    color:#ddd;
+    cursor:pointer;
+}
+
+.category.active{
+    background:#7c3aed;
+    border-color:#7c3aed;
+    color:white;
+}
+
+.prompt-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    padding-bottom:60px;
+}
+
+.prompt-card{
+    background:#111116;
+    border:1px solid #292933;
+    border-radius:20px;
+    padding:23px;
+}
+
+.icon{
+    font-size:35px;
+    margin-bottom:12px;
+}
+
+.prompt-card h2{
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.prompt-card p{
+    color:#aaa;
+    line-height:1.6;
+    font-size:14px;
+    margin-bottom:18px;
+}
+
+.prompt-box{
+    background:#07070a;
+    border:1px solid #292933;
+    border-radius:12px;
+    padding:14px;
+    color:#ccc;
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:15px;
+}
+
+.copy-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#7c3aed;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.copy-btn:hover{
+    background:#8b5cf6;
+}
+
+.no-results{
+    display:none;
+    text-align:center;
+    color:#888;
+    padding:40px 0 70px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#777;
+    border-top:1px solid #222;
+}
+
+@media(max-width:600px){
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .navigation{
+        flex-direction:column;
+    }
+
+    .nav-btn{
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">
+        Nexora<span>AI</span>
+    </div>
+</header>
+
+<div class="navigation">
+
+    <a href="index.html" class="nav-btn">
+        ← Back to Home
+    </a>
+
+    <a href="tools.html" class="nav-btn">
+        🤖 AI Tools
+    </a>
+
+</div>
+
+<section class="hero">
+
+    <h1>
+        Prompt <span>Library</span>
+    </h1>
+
+    <p>
+        Ready-to-use AI prompts for studying,
+        writing, coding and creativity.
+    </p>
+
+    <div class="search">
+        <input
+            id="searchInput"
+            type="text"
+            placeholder="🔍 Search prompts..."
+            autocomplete="off">
+    </div>
+
+</section>
+
+<div class="categories">
+
+    <div class="category active" data-category="all">
+        ✨ All
+    </div>
+
+    <div class="category" data-category="study">
+        📚 Study
+    </div>
+
+    <div class="category" data-category="writing">
+        ✍️ Writing
+    </div>
+
+    <div class="category" data-category="coding">
+        💻 Coding
+    </div>
+
+    <div class="category" data-category="creative">
+        🎨 Creative
+    </div>
+
+    <div class="category" data-category="productivity">
+        ⚡ Productivity
+    </div>
+
+</div>
+
+<section class="prompt-grid" id="promptGrid">
+
+<!-- STUDY -->
+
+<div class="prompt-card" data-category="study">
+
+    <div class="icon">📚</div>
+
+    <h2>Explain a Topic</h2>
+
+    <p>
+        Understand difficult topics in simple language.
+    </p>
+
+    <div class="prompt-box">
+        Explain [TOPIC] in very simple language.
+        Give an easy example and explain the important
+        points a Class 9 student should remember.
+    </div>
+
+    <button class="copy-btn">
+        Copy Prompt
+    </button>
+
+</div>
+
+<div class="prompt-card" data-category="study">
+
+    <div class="icon">📝</div>
+
+    <h2>Exam Preparation</h2>
+
+    <p>
+        Prepare important questions before an exam.
+    </p>
+
+    <div class="prompt-box">
+        I have an exam on [SUBJECT] and the chapters
+        are [CHAPTERS]. Give me the most important
+        questions with short, easy-to-revise answers.
+    </div>
+
+    <button class="copy-btn">
+        Copy Prompt
+    </button>
+
+</div>
+
+<div class="prompt-card" data-category="study">
+
+    <div class="icon">🧠</div>
+
+    <h2>Quiz Me</h2>
+
+    <p>
+        Test your knowledge with practice questions.
+    </p>
+
+    <div class="prompt-box">
+        Quiz me on [TOPIC]. Ask one question at a time.
+        Wait for my answer, tell me if it is correct,
+        explain the answer, and then ask the next question.
+    </div>
+
+    <button class="copy-btn">
+        Copy Prompt
+    </button>
+
+</div>
+
+<!-- WRITING -->
+
+<div class="prompt-card" data-category="writing">
+
+    <div class="icon">✍️</div>
+
+    <h2>Improve My Writing</h2>
+
+    <p>
+        Make your writing clearer and more natural.
+    </p>
+
+    <div class="prompt-box">
+        Improve the following text while keeping my
+        original meaning. Make it clear, natural,
+        grammatically correct and easy to understand:
+        [TEXT]
+    </div>
+
+    <button class="copy-btn">
+        Copy Prompt
+    </button>
+
+</div>
+
+<div class="prompt-card" data-category="writing">
+
+    <div class="icon">📱</div>
+
+    <h2>Instagram Caption</h2>
+
+    <p>
+        Generate engaging social media captions.
+    </p>
+
+    <div class="prompt-box">
+        Give me 10 short Instagram captions for
+        [PHOTO/VIDEO]. Make them stylish, natural
+        and suitable for a teenage audience.
+    </div>
+
+    <button class="copy-btn">
+        Copy Prompt
+    </button>
+
+</div>
+
+<!-- CODING -->
+
+<div class="prompt-card" data-category="coding">
+
+    <div class="icon">💻</div>
+
+    <h2>Explain Code</h2>
+
+    <p>
+        Understand code step by step.
+    </p>
+
+    <div class="prompt-box">
+        Explain this code step by step in beginner-friendly
+        language. Tell me what each important part does
+        and point out any possible errors:
+        [CODE]
+    </div>
+
+    <button class="copy-btn">
+        Copy Prompt
+    </button>
+
+</div>
+
+<div class="prompt-card" data-category="coding">
+
+    <div class="icon">🐛</div>
+
+    <h2>Fix My Code</h2>
+
+    <p>
+        Find and explain coding errors.
+    </p>
+
+    <div class="prompt-box">
+        Find the problem in this code, explain why it
+        happens, and provide a corrected version.
+        Also explain what you changed:
+        [CODE]
+    </div>
+
+    <button class="copy-btn">
+        Copy Prompt
+    </button>
+
+</div>
+
+<!-- CREATIVE -->
+
+<div class="prompt-card" data-category="creative">
+
+    <div class="icon">🎬</div>
+
+    <h2>Video Ideas</h2>
+
+    <p>
+        Generate content ideas for YouTube or Reels.
+    </p>
+
+    <div class="prompt-box">
+        Give me 20 original video ideas for
+        [NICHE]. Include a strong hook and a short
+        explanation for each idea.
+    </div>
+
+    <button class="copy-btn">
+        Copy Prompt
+    </button>
+
+</div>
+
+<div class="prompt-card" data-category="creative">
+
+    <div class="icon">💡</div>
+
+    <h2>Brainstorm Ideas</h2>
+
+    <p>
+        Turn a simple idea into multiple possibilities.
+    </p>
+
+    <div class="prompt-box">
+        Brainstorm 15 creative ideas related to
+        [TOPIC]. Make them practical, interesting
+        and suitable for a beginner.
+    </div>
+
+    <button class="copy-btn">
+        Copy Prompt
+    </button>
+
+</div>
+
+<!-- PRODUCTIVITY -->
+
+<div class="prompt-card" data-category="productivity">
+
+    <div class="icon">⚡</div>
+
+    <h2>Daily Planner</h2>
+
+    <p>
+        Organize your day efficiently.
+    </p>
+
+    <div class="prompt-box">
+        Create a realistic daily schedule for me.
+        My tasks are [TASKS]. Include study time,
+        breaks and enough rest.
+    </div>
+
+    <button class="copy-btn">
+        Copy Prompt
+    </button>
+
+</div>
+
+<div class="prompt-card" data-category="productivity">
+
+    <div class="icon">🎯</div>
+
+    <h2>Goal Planner</h2>
+
+    <p>
+        Break a big goal into smaller steps.
+    </p>
+
+    <div class="prompt-box">
+        Help me achieve this goal:
+        [GOAL]. Break it into small weekly and daily
+        steps that are realistic for a beginner.
+    </div>
+
+    <button class="copy-btn">
+        Copy Prompt
+    </button>
+
+</div>
+
+</section>
+
+<div class="no-results" id="noResults">
+    ❌ No prompts found.
+</div>
+
+</div>
+
+<footer>
+    © 2026 Nexora AI · Built by Ayus Dey
+</footer>
+
+<script>
+
+const searchInput =
+    document.getElementById("searchInput");
+
+const cards =
+    document.querySelectorAll(".prompt-card");
+
+const categories =
+    document.querySelectorAll(".category");
+
+const noResults =
+    document.getElementById("noResults");
+
+let currentCategory = "all";
+
+function filterPrompts(){
+
+    const search =
+        searchInput.value
+        .toLowerCase()
+        .trim();
+
+    let visible = 0;
+
+    cards.forEach(function(card){
+
+        const text =
+            card.innerText.toLowerCase();
+
+        const category =
+            card.dataset.category;
+
+        const searchMatch =
+            text.includes(search);
+
+        const categoryMatch =
+            currentCategory === "all" ||
+            category === currentCategory;
+
+        if(searchMatch && categoryMatch){
+
+            card.style.display = "";
+            visible++;
+
+        }else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    noResults.style.display =
+        visible === 0
+        ? "block"
+        : "none";
+}
+
+searchInput.addEventListener(
+    "input",
+    filterPrompts
+);
+
+categories.forEach(function(button){
+
+    button.addEventListener(
+        "click",
+        function(){
+
+            categories.forEach(function(item){
+                item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+            currentCategory =
+                this.dataset.category;
+
+            filterPrompts();
+
+        }
+    );
+
+});
+
+document
+.querySelectorAll(".copy-btn")
+.forEach(function(button){
+
+    button.addEventListener(
+        "click",
+        async function(){
+
+            const promptBox =
+                this.previousElementSibling;
+
+            const text =
+                promptBox.innerText.trim();
+
+            try{
+
+                await navigator.clipboard
+                    .writeText(text);
+
+                this.innerText =
+                    "Copied ✓";
+
+                setTimeout(function(){
+
+                    button.innerText =
+                        "Copy Prompt";
+
+                },1500);
+
+            }catch(error){
+
+                this.innerText =
+                    "Copy failed";
+
+            }
+
+        }
+    );
+
+});
+
+</script>
+
+</body>
+</html>
