@@ -267,6 +267,24 @@ header{
     cursor:pointer;
 }
 
+.mode{
+    display:inline-block;
+    margin-bottom:12px;
+    padding:5px 9px;
+    border-radius:7px;
+    font-size:12px;
+}
+
+.mode.real{
+    background:#12351e;
+    color:#72e394;
+}
+
+.mode.demo{
+    background:#33250b;
+    color:#f2c76b;
+}
+
 .no-results{
     display:none;
     text-align:center;
@@ -342,7 +360,7 @@ footer{
     </h1>
 
     <p>
-        Discover powerful AI tools for learning,
+        Powerful AI tools for learning,
         creating, coding and productivity.
     </p>
 
@@ -404,13 +422,13 @@ footer{
 <div class="tool-card" data-category="study">
     <div class="icon">📚</div>
     <h2>AI Study Assistant</h2>
-    <p>Understand difficult topics with simple explanations and examples.</p>
+    <p>Understand difficult topics with simple explanations.</p>
     <span class="tag">Study</span>
 
     <button
         class="use-btn"
         data-name="AI Study Assistant"
-        data-description="Ask questions about any study topic and get simple explanations."
+        data-description="Ask questions about any study topic."
         data-placeholder="Example: Explain photosynthesis in simple words...">
         Use Tool →
     </button>
@@ -419,13 +437,13 @@ footer{
 <div class="tool-card" data-category="writing">
     <div class="icon">✍️</div>
     <h2>AI Writer</h2>
-    <p>Create ideas, paragraphs, captions and better written content.</p>
+    <p>Create captions, paragraphs and useful written content.</p>
     <span class="tag">Writing</span>
 
     <button
         class="use-btn"
         data-name="AI Writer"
-        data-description="Create captions, paragraphs, ideas and better written content."
+        data-description="Create useful original written content."
         data-placeholder="Example: Write an Instagram caption about friendship...">
         Use Tool →
     </button>
@@ -434,13 +452,13 @@ footer{
 <div class="tool-card" data-category="coding">
     <div class="icon">💻</div>
     <h2>Code Helper</h2>
-    <p>Learn programming concepts and understand your code more easily.</p>
+    <p>Understand programming concepts and code errors.</p>
     <span class="tag">Coding</span>
 
     <button
         class="use-btn"
         data-name="Code Helper"
-        data-description="Ask about programming, coding concepts and code errors."
+        data-description="Ask about programming and coding."
         data-placeholder="Example: Explain this JavaScript error...">
         Use Tool →
     </button>
@@ -449,13 +467,13 @@ footer{
 <div class="tool-card" data-category="creative">
     <div class="icon">🎨</div>
     <h2>Creative Idea Generator</h2>
-    <p>Generate ideas for videos, projects, posts and more.</p>
+    <p>Generate ideas for videos, projects and posts.</p>
     <span class="tag">Creative</span>
 
     <button
         class="use-btn"
         data-name="Creative Idea Generator"
-        data-description="Generate creative ideas for videos, projects and social media."
+        data-description="Generate creative ideas."
         data-placeholder="Example: Give me 10 YouTube Shorts ideas...">
         Use Tool →
     </button>
@@ -464,13 +482,13 @@ footer{
 <div class="tool-card" data-category="study">
     <div class="icon">🧠</div>
     <h2>Quiz Generator</h2>
-    <p>Turn any topic into questions to test your knowledge.</p>
+    <p>Create practice questions for any topic.</p>
     <span class="tag">Study</span>
 
     <button
         class="use-btn"
         data-name="Quiz Generator"
-        data-description="Enter a topic and create practice questions."
+        data-description="Create practice questions."
         data-placeholder="Example: Create 10 questions about the First World War...">
         Use Tool →
     </button>
@@ -479,13 +497,13 @@ footer{
 <div class="tool-card" data-category="productivity">
     <div class="icon">⚡</div>
     <h2>Productivity Assistant</h2>
-    <p>Plan tasks, organize your work and build better study routines.</p>
+    <p>Plan tasks and organize your study routine.</p>
     <span class="tag">Productivity</span>
 
     <button
         class="use-btn"
         data-name="Productivity Assistant"
-        data-description="Plan your tasks, study sessions and daily routines."
+        data-description="Plan tasks and routines."
         data-placeholder="Example: Make me a study plan for tomorrow...">
         Use Tool →
     </button>
@@ -544,9 +562,7 @@ let currentTool = "";
 function filterTools(){
 
     const search =
-        searchInput.value
-        .toLowerCase()
-        .trim();
+        searchInput.value.toLowerCase().trim();
 
     let visibleCount = 0;
 
@@ -571,13 +587,10 @@ function filterTools(){
         }else{
             card.style.display = "none";
         }
-
     });
 
     noResults.style.display =
-        visibleCount === 0
-        ? "block"
-        : "none";
+        visibleCount === 0 ? "block" : "none";
 }
 
 searchInput.addEventListener(
@@ -626,11 +639,9 @@ document
             toolInput.value = "";
 
             toolInput.placeholder =
-                this.dataset.placeholder ||
-                "Type your request here...";
+                this.dataset.placeholder;
 
-            result.style.display =
-                "none";
+            result.style.display = "none";
 
             toolInterface.style.display =
                 "block";
@@ -642,7 +653,7 @@ document
 
             setTimeout(function(){
                 toolInput.focus();
-            },400);
+            },300);
 
         }
     );
@@ -653,11 +664,9 @@ closeBtn.addEventListener(
     "click",
     function(){
 
-        toolInterface.style.display =
-            "none";
+        toolInterface.style.display = "none";
+        result.style.display = "none";
 
-        result.style.display =
-            "none";
     }
 );
 
@@ -668,28 +677,27 @@ generateBtn.addEventListener(
         const input =
             toolInput.value.trim();
 
-        if(input === ""){
+        if(!input){
 
-            result.innerHTML =
-                "⚠️ Please enter a question first.";
-
-            result.style.display =
-                "block";
+            showResult(
+                "demo",
+                "Please enter a question or request first."
+            );
 
             return;
         }
 
-        result.style.display =
-            "block";
+        generateBtn.disabled = true;
+        generateBtn.innerText = "Thinking...";
+
+        result.style.display = "block";
 
         result.innerHTML =
-            "🤖 Nexora AI is thinking...";
+            "🤖 Connecting to Nexora AI...";
 
-        generateBtn.disabled =
-            true;
-
-        generateBtn.innerText =
-            "Thinking...";
+        /*
+         * FIRST: Try the real Netlify/OpenAI backend.
+         */
 
         try{
 
@@ -714,101 +722,262 @@ generateBtn.addEventListener(
             const data =
                 await response.json();
 
-            if(!response.ok){
-                throw new Error(
-                    data.error ||
-                    "AI request failed."
+            if(
+                response.ok &&
+                data.answer &&
+                data.answer.trim()
+            ){
+
+                showResult(
+                    "real",
+                    data.answer
                 );
+
+                generateBtn.disabled = false;
+                generateBtn.innerText =
+                    "Generate ✨";
+
+                return;
             }
 
-            const answer =
-                data.answer ||
-                "No answer received.";
+            /*
+             * If OpenAI has no credits or another
+             * backend error occurs, use demo mode.
+             */
 
-            result.innerHTML = `
-                <div class="result-top">
-                    <strong>🤖 Nexora AI</strong>
-
-                    <button
-                        class="copy-btn"
-                        id="copyResult">
-                        Copy
-                    </button>
-                </div>
-
-                <div>
-                    ${formatAnswer(answer)}
-                </div>
-            `;
-
-            const copyButton =
-                document.getElementById(
-                    "copyResult"
-                );
-
-            copyButton.addEventListener(
-                "click",
-                async function(){
-
-                    try{
-
-                        await navigator.clipboard
-                            .writeText(answer);
-
-                        copyButton.innerText =
-                            "Copied ✓";
-
-                        setTimeout(function(){
-
-                            copyButton.innerText =
-                                "Copy";
-
-                        },1500);
-
-                    }catch(error){
-
-                        copyButton.innerText =
-                            "Copy failed";
-
-                    }
-                }
-            );
+            showDemoAnswer(input);
 
         }catch(error){
 
-            console.error(error);
+            console.log(
+                "Real AI unavailable. Demo mode enabled.",
+                error
+            );
 
-            result.innerHTML = `
-                <strong>
-                    ❌ AI Connection Error
-                </strong>
-
-                <br><br>
-
-                ${escapeHTML(
-                    error.message ||
-                    "Something went wrong."
-                )}
-            `;
+            showDemoAnswer(input);
 
         }finally{
 
-            generateBtn.disabled =
-                false;
-
+            generateBtn.disabled = false;
             generateBtn.innerText =
                 "Generate ✨";
+
         }
 
     }
 );
 
-function formatAnswer(text){
+/*
+ * DEMO FALLBACK
+ */
 
-    return escapeHTML(
-        String(text)
-    )
-    .replace(/\n/g,"<br>");
+function showDemoAnswer(question){
+
+    const q =
+        question.toLowerCase();
+
+    let answer = "";
+
+    if(
+        q.includes("photosynthesis")
+    ){
+
+        answer =
+`Photosynthesis is the process by which green plants make their own food using sunlight.
+
+Main requirements:
+• Sunlight
+• Water
+• Carbon dioxide
+• Chlorophyll
+
+The plant uses these to produce glucose and releases oxygen.
+
+This is a demo response. Real AI answers will become available automatically when the OpenAI API has available usage.`;
+
+    }else if(
+        q.includes("first world war") ||
+        q.includes("world war 1") ||
+        q.includes("ww1")
+    ){
+
+        answer =
+`The First World War was fought from 1914 to 1918.
+
+Important points:
+• It began in 1914.
+• Major alliances included the Triple Entente and Central Powers.
+• The war ended in 1918.
+• The Treaty of Versailles was signed in 1919.
+
+This is a demo response. Real AI answers require available OpenAI API usage.`;
+
+    }else if(
+        currentTool === "AI Writer"
+    ){
+
+        answer =
+`Demo AI Writer
+
+Your request:
+"${question}"
+
+A real AI Writer would generate polished original content based on your request.
+
+Tip: When real API access is available, Nexora AI will automatically use the real AI response.`;
+
+    }else if(
+        currentTool === "Code Helper"
+    ){
+
+        answer =
+`Demo Code Helper
+
+I received your coding request:
+
+"${question}"
+
+For the real Code Helper, Nexora AI will send your request to the AI backend when API usage is available.`;
+
+    }else if(
+        currentTool === "Creative Idea Generator"
+    ){
+
+        answer =
+`Demo Creative Ideas
+
+Here are some starter ideas related to your request:
+
+1. Create a short educational video.
+2. Turn the topic into a simple carousel.
+3. Make a beginner-friendly tutorial.
+4. Create a quiz around the topic.
+5. Make a short-form video with a strong hook.
+
+Real AI generation will work automatically when API usage is available.`;
+
+    }else if(
+        currentTool === "Quiz Generator"
+    ){
+
+        answer =
+`Demo Quiz Generator
+
+Try these questions:
+
+1. What is the main idea of your topic?
+2. What are three important facts about it?
+3. Can you explain it in your own words?
+4. Give one real-world example.
+5. What is one common mistake students make?
+
+Real AI can generate a customized quiz when API usage is available.`;
+
+    }else if(
+        currentTool === "Productivity Assistant"
+    ){
+
+        answer =
+`Demo Productivity Assistant
+
+A simple plan:
+
+1. Choose your most important task.
+2. Work on it without distractions.
+3. Take a short break.
+4. Complete the next task.
+5. Review your progress at the end of the day.
+
+Real AI planning will become available when API usage is available.`;
+
+    }else{
+
+        answer =
+`Demo Nexora AI Response
+
+I received your question:
+
+"${question}"
+
+Your request is being handled in Demo Mode because the real AI API currently has no available usage.
+
+When API usage becomes available, Nexora AI will automatically try the real AI backend first.`;
+
+    }
+
+    showResult(
+        "demo",
+        answer
+    );
+}
+
+/*
+ * RESULT DISPLAY
+ */
+
+function showResult(mode, text){
+
+    const safeText =
+        escapeHTML(String(text));
+
+    const modeHTML =
+        mode === "real"
+        ? `<span class="mode real">● Real AI</span>`
+        : `<span class="mode demo">● Demo Mode</span>`;
+
+    result.innerHTML = `
+
+        <div class="result-top">
+
+            <strong>🤖 Nexora AI</strong>
+
+            <button
+                class="copy-btn"
+                id="copyResult">
+                Copy
+            </button>
+
+        </div>
+
+        ${modeHTML}
+
+        <div>
+            ${safeText.replace(/\n/g,"<br>")}
+        </div>
+    `;
+
+    document
+    .getElementById("copyResult")
+    .addEventListener(
+        "click",
+        async function(){
+
+            try{
+
+                await navigator.clipboard
+                    .writeText(String(text));
+
+                this.innerText =
+                    "Copied ✓";
+
+                const button = this;
+
+                setTimeout(function(){
+
+                    button.innerText =
+                        "Copy";
+
+                },1500);
+
+            }catch(error){
+
+                this.innerText =
+                    "Copy failed";
+
+            }
+
+        }
+    );
 }
 
 function escapeHTML(text){
@@ -819,6 +988,7 @@ function escapeHTML(text){
         .replace(/>/g,"&gt;")
         .replace(/"/g,"&quot;")
         .replace(/'/g,"&#039;");
+
 }
 
 </script>
